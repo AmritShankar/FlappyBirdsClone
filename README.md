@@ -1,20 +1,39 @@
 # FlappyBirdsClone
 
-A 2D Flappy Bird clone developed using Unity 6.
+A 2D arcade game inspired by the classic Flappy Bird, developed using Unity.
 
-## About
-This project is being developed as a learning
-project while exploring Unity game development.
+## Project Overview
 
-## Engine
-- Unity 6000.3.24f1 LTS
-- C#
+The initial goal is to recreate the classic Flappy Bird gameplay experience while learning professional game development practices.
 
-## Features
-- In development
+The project will later expand with original mechanics, features and creative gameplay ideas.
 
-## Controls
-- In development
+## Technology
+
+- Engine: Unity 6000.3.24f1 LTS
+- Language: C#
+- Version Control: Git and GitHub
+- Genre: 2D Arcade
 
 ## Development Status
-🚧 Work in Progress
+
+🚧 Initial Development
+
+## Planned Features
+
+- Bird movement and flap mechanics
+- Procedural pipe spawning
+- Collision detection
+- Scoring system
+- Game over and restart
+- Best score tracking
+
+## Platforms
+
+- Android
+- Web
+- Windows PC
+
+## Documentation
+
+See the Documentation folder for development logs, game design, changelog and known issues.

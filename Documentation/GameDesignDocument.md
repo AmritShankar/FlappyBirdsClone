@@ -1,0 +1,73 @@
+\# Game Design Document
+
+\## 1. Project Vision
+
+Create a faithful recreation of the classic Flappy Bird gameplay experience, followed by an expanded version with original mechanics and creative features.
+
+\## 2. Core Gameplay
+
+The player controls a bird that must navigate through gaps between obstacles.
+
+The bird continuously experiences gravity. The player taps or presses a button to flap upward.
+
+\## 3. Core Mechanics
+
+\- Bird movement and gravity
+
+\- Flap input
+
+\- Procedural obstacle generation
+
+\- Scrolling obstacles
+
+\- Collision detection
+
+\- Score tracking
+
+\- Game over and restart
+
+\## 4. Gameplay Loop
+
+1\. Start the game.
+
+2\. Control the bird.
+
+3\. Navigate through obstacles.
+
+4\. Earn points.
+
+5\. Avoid collisions.
+
+6\. Game ends upon collision.
+
+7\. Restart and try again.
+
+\## 5. Initial Development Scope
+
+The first version will prioritize faithful gameplay, responsive controls, reliable collision detection and a functional scoring system.
+
+\## 6. Future Expansion
+
+After completing the foundational game, explore:
+
+\- New playable characters
+
+\- Power-ups and abilities
+
+\- New environments
+
+\- Challenges and achievements
+
+\- Unique obstacle types
+
+\- Progression and unlockables
+
+\- Experimental gameplay mechanics
+
+\## 7. Target Platforms
+
+Android, Web and Windows PC.
+
+\## 8. Design Philosophy
+
+Simple controls, satisfying gameplay, accessible design, polished feedback and high replayability.
