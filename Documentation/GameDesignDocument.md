@@ -46,6 +46,8 @@ The bird continuously experiences gravity. The player taps or presses a button t
 
 The first version will prioritize faithful gameplay, responsive controls, reliable collision detection and a functional scoring system.
 
+The game will use a landscape 16:9 reference aspect ratio, providing greater horizontal visibility and space for future gameplay mechanics. Other landscape aspect ratios will be supported as appropriate for the target platforms.
+
 \## 6. Future Expansion
 
 After completing the foundational game, explore:
@@ -71,3 +73,4 @@ Android, Web and Windows PC.
 \## 8. Design Philosophy
 
 Simple controls, satisfying gameplay, accessible design, polished feedback and high replayability.
+
