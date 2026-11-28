@@ -22,6 +22,12 @@ All significant project changes will be recorded here.
 * Trigger-based obstacle scoring.
 * Duplicate score prevention.
 * Responsive TextMeshPro score HUD.
+* Ready screen and gameplay instructions.
+* Game-over panel with final score.
+* Restart button and scene-based restart.
+* Persistent best score tracking.
+* New-record notification.
+* Dedicated best score storage class.
 
 ### Changed
 
@@ -29,6 +35,8 @@ All significant project changes will be recorded here.
 * Organized scripts into Core, Player, Obstacles and UI folders.
 * Replaced temporary score logging with an event-driven HUD.
 * Coordinated obstacle and bird behaviour through game states.
+* Refactored game UI into focused presentation methods.
+* Organized UI references into Inspector sections.
 
 ### Fixed
 

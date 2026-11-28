@@ -89,3 +89,26 @@
 - Implement ready and game-over UI.
 - Implement restart functionality.
 - Implement persistent best score tracking.
+[200~## 2026-11-28 — Complete Core Gameplay Loop
+
+### Completed
+- Implemented ready screen instructions.
+- Created game-over interface.
+- Implemented scene-based restart functionality.
+- Configured Input System UI interaction.
+- Implemented persistent best score tracking.
+- Added new-record feedback.
+- Separated best score storage from gameplay logic.
+
+### Decisions
+- Asynchronous scene reloading for restart.
+- PlayerPrefs for lightweight local persistence.
+- Save best scores only when a new record is achieved.
+- Event-driven UI updates.
+- Separate persistence and presentation responsibilities.
+
+### Next Steps
+- Improve bird movement feedback and animation.
+- Refine gameplay difficulty and obstacle generation.
+- Introduce artwork, audio and visual polish.
+- Prepare platform-specific builds.

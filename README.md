@@ -17,7 +17,10 @@ The project will later expand with original mechanics, features and creative gam
 
 ## Development Status
 
-🚧 Initial Development
+* Core gameplay prototype complete.
+* Currently focusing on gameplay refinement, visual polish,
+
+&#x20;  audio and cross-platform support.
 
 ## Planned Features
 
