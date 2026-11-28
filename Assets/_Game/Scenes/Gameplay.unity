@@ -414,6 +414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BirdController
   flapSpeed: 7
+  maxFallSpeed: 10
 --- !u!114 &538950303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -742,6 +743,7 @@ GameObject:
   m_Component:
   - component: {fileID: 744177825}
   - component: {fileID: 744177826}
+  - component: {fileID: 744177827}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -824,6 +826,20 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &744177827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744177824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 546b024466a96b1468de533f570a9b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScalePulse
+  scaleMultiplier: {x: 0.85, y: 1.15, z: 1}
+  duration: 0.15
 --- !u!1 &801264622
 GameObject:
   m_ObjectHideFlags: 0
@@ -2335,8 +2351,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeSpawner
   pipePrefab: {fileID: 4998717560411853444, guid: fe65a3b7288fb6f47a8c166da99a9637, type: 3}
-  spawnInterval: 2
+  pipeSpacing: 7
   verticalSpawnRange: 1.5
+  maxHeightDifference: 1.25
+  initialMoveSpeed: 3.5
+  pointsPerLevel: 5
+  speedIncreasePerLevel: 0.25
+  maxSpeedIncrease: 1.5
 --- !u!4 &2063401041
 Transform:
   m_ObjectHideFlags: 0

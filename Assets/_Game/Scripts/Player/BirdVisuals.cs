@@ -19,14 +19,21 @@ public class BirdVisuals : MonoBehaviour {
     [SerializeField, Min(1f)]
     private float rotationSpeed = 360f;
 
+    [SerializeField]
+    private ScalePulse flapPulse;
+    private BirdController birdController;
+
     private Rigidbody2D birdRigidbody;
     private float currentAngle;
 
     private void Awake() {
         birdRigidbody = GetComponent<Rigidbody2D>();
+        birdController = GetComponent<BirdController>();
 
-        if (visual == null) {
-            Debug.LogError("Bird visual is not assigned.", this);
+        if (visual == null ||
+            flapPulse == null ||
+            birdController == null) {
+            Debug.LogError("BirdVisuals references are missing.", this);
             enabled = false;
         }
     }
@@ -54,5 +61,15 @@ public class BirdVisuals : MonoBehaviour {
         );
 
         visual.localRotation = Quaternion.Euler(0f, 0f, currentAngle);
+    }
+
+    private void OnEnable() {
+        birdController.FlapPerformed += flapPulse.Play;
+    }
+
+    private void OnDisable() {
+        if (birdController != null && flapPulse != null) {
+            birdController.FlapPerformed -= flapPulse.Play;
+        }
     }
 }

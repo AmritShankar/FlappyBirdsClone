@@ -26,11 +26,23 @@ All significant project changes will be recorded here.
 * Game-over panel with final score.
 * Restart button and scene-based restart.
 * Persistent best score tracking.
+
+
+
 * New-record notification.
 * Dedicated best score storage class.
 * Smooth velocity-based bird rotation.
 * Configurable maximum falling speed.
 * Configurable obstacle height transition limit.
+
+
+
+* Score-based difficulty progression.
+* Configurable obstacle speed limits.
+* Reusable scale pulse animation component.
+* Bird flap and score animations.
+* Difficulty increase notifications.
+* Collision flash feedback.
 
 ### Changed
 
@@ -43,6 +55,11 @@ All significant project changes will be recorded here.
 * Separated bird visuals from physics components.
 * Improved procedural obstacle generation using previous obstacle height.
 * Centered the first obstacle of each run.
+
+
+
+* Replaced time-based obstacle spawning with distance-based spawning.
+* Synchronized obstacle movement speeds.
 
 ### Fixed
 

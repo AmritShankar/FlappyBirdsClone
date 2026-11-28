@@ -17,8 +17,8 @@ public class BirdController : MonoBehaviour {
 
     public event Action FlapPressed;
     public event Action CollisionDetected;
-
     public event Action PipePassed;
+    public event Action FlapPerformed;
 
     private void Awake() {
         birdRigidbody = GetComponent<Rigidbody2D>();
@@ -57,7 +57,11 @@ public class BirdController : MonoBehaviour {
         if (flapRequested) {
             // Reset velocity to keep every flap consistent.
             birdRigidbody.linearVelocity = Vector2.up * flapSpeed;
+
             flapRequested = false;
+
+            FlapPerformed?.Invoke();
+
             return;
         }
 

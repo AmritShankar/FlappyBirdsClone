@@ -132,3 +132,26 @@
 - Implement dynamic difficulty progression.
 - Improve gameplay feedback and responsiveness.
 - Begin visual and audio polish.
+## 2026-11-28 — Difficulty Progression and Gameplay Feedback
+
+### Completed
+- Implemented score-based difficulty progression.
+- Replaced time-based spawning with distance-based spawning.
+- Synchronized movement speed across active obstacles.
+- Implemented a reusable scale pulse animation component.
+- Added bird flap and score feedback.
+- Added difficulty increase notifications.
+- Added collision flash feedback.
+
+### Decisions
+- Preserve consistent player controls and obstacle spacing.
+- Cap obstacle movement speed.
+- Separate visual effects from gameplay logic.
+- Use event-driven feedback and lightweight procedural animations.
+- Defer multi-parameter difficulty balancing until further playtesting.
+
+### Next Steps
+- Establish the game's visual direction.
+- Introduce original game artwork and animations.
+- Implement scrolling environments and parallax.
+- Introduce sound effects and music.

@@ -35,8 +35,11 @@ public class GameManager : MonoBehaviour {
 
         Score++;
 
+        pipeSpawner.UpdateDifficulty(Score);
+
         ScoreChanged?.Invoke(Score);
     }
+
 
     private void Awake() {
         BestScore = BestScoreStorage.Load();

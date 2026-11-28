@@ -74,3 +74,16 @@ Android, Web and Windows PC.
 
 Simple controls, satisfying gameplay, accessible design, polished feedback and high replayability.
 
+## 9. Difficulty Progression
+
+Difficulty increases with the player's score.
+
+The initial implementation gradually increases obstacle
+movement speed while preserving consistent player controls,
+pipe gaps and spatial spacing.
+
+Future refinements may introduce variable gap sizes,
+obstacle spacing and height variation.
+
+Difficulty progression should remain fair, predictable
+and rewarding to master.
