@@ -2,24 +2,36 @@
 
 All significant project changes will be recorded here.
 
-## [Unreleased]
+## \[Unreleased]
 
 ### Added
-- Initial Unity project.
-- Git and GitHub version control.
-- Initial project documentation.
-- Organized Unity project folder structure.
-- Landscape gameplay scene.
-- Physics-based bird movement.
-- Cross-platform flap input.
-- Ground and ceiling boundaries.
-- Reusable pipe obstacles.
-- Automatic pipe movement and cleanup.
-- Randomized procedural pipe spawning.
+
+* Initial Unity project.
+* Git and GitHub version control.
+* Initial project documentation.
+* Organized Unity project folder structure.
+* Landscape gameplay scene.
+* Physics-based bird movement.
+* Cross-platform flap input.
+* Ground and ceiling boundaries.
+* Reusable pipe obstacles.
+* Automatic pipe movement and cleanup.
+* Randomized procedural pipe spawning.
+* Ready, Playing and GameOver states.
+* Collision-based game-over system.
+* Trigger-based obstacle scoring.
+* Duplicate score prevention.
+* Responsive TextMeshPro score HUD.
 
 ### Changed
-- Configured consistent line endings for project files.
+
+* Configured consistent line endings for project files.
+* Organized scripts into Core, Player, Obstacles and UI folders.
+* Replaced temporary score logging with an event-driven HUD.
+* Coordinated obstacle and bird behaviour through game states.
 
 ### Fixed
-- Incorrect ceiling collider position.
-- Missing pipe collision components.
+
+* Incorrect ceiling collider position.
+* Missing pipe collision components.
+

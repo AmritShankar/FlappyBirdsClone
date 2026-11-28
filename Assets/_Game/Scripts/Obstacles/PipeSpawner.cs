@@ -14,10 +14,7 @@ public class PipeSpawner : MonoBehaviour {
     private float timeUntilNextSpawn;
 
     private void Awake() {
-        if (pipePrefab == null) {
-            Debug.LogError("Pipe prefab is not assigned.", this);
-            enabled = false;
-        }
+        enabled = false;
     }
 
     private void Update() {
@@ -38,6 +35,31 @@ public class PipeSpawner : MonoBehaviour {
             verticalSpawnRange
         );
 
-        Instantiate(pipePrefab, spawnPosition, Quaternion.identity);
+        Instantiate(
+            pipePrefab,
+            spawnPosition,
+            Quaternion.identity,
+            transform
+        );
+    }
+
+    public void StartSpawning() {
+        if (pipePrefab == null) {
+            Debug.LogError("Pipe prefab is not assigned.", this);
+            return;
+        }
+
+        timeUntilNextSpawn = 0f;
+        enabled = true;
+    }
+
+    public void StopSpawning() {
+        enabled = false;
+
+        foreach (Transform pipe in transform) {
+            if (pipe.TryGetComponent(out PipeMovement movement)) {
+                movement.enabled = false;
+            }
+        }
     }
 }

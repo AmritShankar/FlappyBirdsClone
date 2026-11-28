@@ -10,10 +10,10 @@ The project will later expand with original mechanics, features and creative gam
 
 ## Technology
 
-- Engine: Unity 6000.3.24f1 LTS
-- Language: C#
-- Version Control: Git and GitHub
-- Genre: 2D Arcade
+* Engine: Unity 6000.3.24f1 LTS
+* Language: C#
+* Version Control: Git and GitHub
+* Genre: 2D Arcade
 
 ## Development Status
 
@@ -21,19 +21,26 @@ The project will later expand with original mechanics, features and creative gam
 
 ## Planned Features
 
-- Bird movement and flap mechanics
-- Procedural pipe spawning
-- Collision detection
-- Scoring system
-- Game over and restart
-- Best score tracking
+* Bird movement and flap mechanics
+* Procedural pipe spawning
+* Collision detection
+* Scoring system
+* Game over and restart
+* Best score tracking
+
+## Controls
+
+* PC: Spacebar or left mouse button to flap.
+* Mobile: Tap the screen to flap.
+* First flap starts the game.
 
 ## Platforms
 
-- Android
-- Web
-- Windows PC
+* Android
+* Web
+* Windows PC
 
 ## Documentation
 
 See the Documentation folder for development logs, game design, changelog and known issues.
+

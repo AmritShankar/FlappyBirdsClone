@@ -19,6 +19,10 @@ public class PipeMovement : MonoBehaviour {
         pipeRigidbody.linearVelocity = Vector2.left * moveSpeed;
     }
 
+    private void OnDisable() {
+        pipeRigidbody.linearVelocity = Vector2.zero;
+    }
+
     private void FixedUpdate() {
         if (pipeRigidbody.position.x <= despawnX) {
             Destroy(gameObject);

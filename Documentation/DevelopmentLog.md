@@ -66,3 +66,26 @@
 - Implement game state management.
 - Implement game-over behaviour.
 - Implement scoring and restart functionality.
+## 2026-11-28 — Game States, Scoring and HUD
+
+### Completed
+- Implemented Ready, Playing and GameOver states.
+- Added collision-based game-over functionality.
+- Coordinated bird input, physics and obstacle movement.
+- Implemented trigger-based scoring.
+- Prevented duplicate points from individual obstacles.
+- Created a resolution-independent score HUD.
+- Organized scripts by responsibility.
+- Removed temporary gameplay debugging logs.
+
+### Decisions
+- Event-driven communication between gameplay systems.
+- Explicit gameplay state control instead of global time scaling.
+- GameManager owns the current score.
+- UI updates only when the score changes.
+- Canvas reference resolution of 1920x1080.
+
+### Next Steps
+- Implement ready and game-over UI.
+- Implement restart functionality.
+- Implement persistent best score tracking.
