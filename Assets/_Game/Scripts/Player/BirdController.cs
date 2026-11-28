@@ -5,9 +5,12 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class BirdController : MonoBehaviour {
+    [Header("Flight Settings")]
     [SerializeField, Min(0.1f)]
     private float flapSpeed = 7f;
 
+    [SerializeField, Min(0.1f)]
+    private float maxFallSpeed = 10f;
     private Rigidbody2D birdRigidbody;
     private InputAction flapAction;
     private bool flapRequested;
@@ -51,13 +54,19 @@ public class BirdController : MonoBehaviour {
     }
 
     private void FixedUpdate() {
-        if (!flapRequested)
+        if (flapRequested) {
+            // Reset velocity to keep every flap consistent.
+            birdRigidbody.linearVelocity = Vector2.up * flapSpeed;
+            flapRequested = false;
             return;
+        }
 
-        // Reset velocity to make every flap consistent.
-        birdRigidbody.linearVelocity = Vector2.up * flapSpeed;
+        Vector2 velocity = birdRigidbody.linearVelocity;
 
-        flapRequested = false;
+        if (velocity.y < -maxFallSpeed) {
+            velocity.y = -maxFallSpeed;
+            birdRigidbody.linearVelocity = velocity;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision) {

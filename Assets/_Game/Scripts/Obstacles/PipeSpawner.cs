@@ -5,13 +5,18 @@ public class PipeSpawner : MonoBehaviour {
     [SerializeField]
     private PipeMovement pipePrefab;
 
+    [Header("Spawn Settings")]
     [SerializeField, Min(0.1f)]
     private float spawnInterval = 2f;
 
     [SerializeField, Min(0f)]
     private float verticalSpawnRange = 1.5f;
 
+    [SerializeField, Min(0f)]
+    private float maxHeightDifference = 1.25f;
+
     private float timeUntilNextSpawn;
+    private float previousHeightOffset;
 
     private void Awake() {
         enabled = false;
@@ -23,17 +28,32 @@ public class PipeSpawner : MonoBehaviour {
         if (timeUntilNextSpawn > 0f)
             return;
 
-        SpawnPipePair();
+        float heightOffset = GetNextHeightOffset();
+
+        SpawnPipePair(heightOffset);
+
         timeUntilNextSpawn = spawnInterval;
     }
 
-    private void SpawnPipePair() {
-        Vector3 spawnPosition = transform.position;
-
-        spawnPosition.y += Random.Range(
+    private float GetNextHeightOffset() {
+        // Restrict the next height using both world bounds
+        // and the previous obstacle's height.
+        float minHeight = Mathf.Max(
             -verticalSpawnRange,
-            verticalSpawnRange
+            previousHeightOffset - maxHeightDifference
         );
+
+        float maxHeight = Mathf.Min(
+            verticalSpawnRange,
+            previousHeightOffset + maxHeightDifference
+        );
+
+        return Random.Range(minHeight, maxHeight);
+    }
+
+    private void SpawnPipePair(float heightOffset) {
+        Vector3 spawnPosition = transform.position;
+        spawnPosition.y += heightOffset;
 
         Instantiate(
             pipePrefab,
@@ -41,6 +61,8 @@ public class PipeSpawner : MonoBehaviour {
             Quaternion.identity,
             transform
         );
+
+        previousHeightOffset = heightOffset;
     }
 
     public void StartSpawning() {
@@ -49,7 +71,9 @@ public class PipeSpawner : MonoBehaviour {
             return;
         }
 
-        timeUntilNextSpawn = 0f;
+        SpawnPipePair(0f);
+
+        timeUntilNextSpawn = spawnInterval;
         enabled = true;
     }
 

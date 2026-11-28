@@ -112,3 +112,23 @@
 - Refine gameplay difficulty and obstacle generation.
 - Introduce artwork, audio and visual polish.
 - Prepare platform-specific builds.
+## 2026-11-28 — Gameplay Refinement
+
+### Completed
+- Separated bird visuals from physics.
+- Implemented smooth velocity-based bird rotation.
+- Added a configurable maximum falling speed.
+- Implemented controlled procedural obstacle generation.
+- Limited height differences between consecutive obstacles.
+- Centered the first obstacle of each run.
+
+### Decisions
+- Retain responsive arcade-style flap mechanics.
+- Rotate visual objects independently of physics colliders.
+- Generate random heights within calculated valid ranges.
+- Avoid unnecessary procedural generation complexity.
+
+### Next Steps
+- Implement dynamic difficulty progression.
+- Improve gameplay feedback and responsiveness.
+- Begin visual and audio polish.

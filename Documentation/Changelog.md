@@ -28,6 +28,9 @@ All significant project changes will be recorded here.
 * Persistent best score tracking.
 * New-record notification.
 * Dedicated best score storage class.
+* Smooth velocity-based bird rotation.
+* Configurable maximum falling speed.
+* Configurable obstacle height transition limit.
 
 ### Changed
 
@@ -37,6 +40,9 @@ All significant project changes will be recorded here.
 * Coordinated obstacle and bird behaviour through game states.
 * Refactored game UI into focused presentation methods.
 * Organized UI references into Inspector sections.
+* Separated bird visuals from physics components.
+* Improved procedural obstacle generation using previous obstacle height.
+* Centered the first obstacle of each run.
 
 ### Fixed
 
