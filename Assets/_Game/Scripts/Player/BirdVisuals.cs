@@ -22,9 +22,11 @@ public class BirdVisuals : MonoBehaviour {
     [SerializeField]
     private ScalePulse flapPulse;
     private BirdController birdController;
-
     private Rigidbody2D birdRigidbody;
     private float currentAngle;
+
+    [SerializeField]
+    private Animator wingAnimator;
 
     private void Awake() {
         birdRigidbody = GetComponent<Rigidbody2D>();
@@ -32,7 +34,8 @@ public class BirdVisuals : MonoBehaviour {
 
         if (visual == null ||
             flapPulse == null ||
-            birdController == null) {
+            birdController == null ||
+            wingAnimator == null) {
             Debug.LogError("BirdVisuals references are missing.", this);
             enabled = false;
         }
@@ -65,11 +68,19 @@ public class BirdVisuals : MonoBehaviour {
 
     private void OnEnable() {
         birdController.FlapPerformed += flapPulse.Play;
+        birdController.FlightStopped += FreezeWingAnimation;
     }
 
     private void OnDisable() {
-        if (birdController != null && flapPulse != null) {
-            birdController.FlapPerformed -= flapPulse.Play;
+        if (birdController != null) {
+            if (flapPulse != null)
+                birdController.FlapPerformed -= flapPulse.Play;
+
+            birdController.FlightStopped -= FreezeWingAnimation;
         }
+    }
+
+    private void FreezeWingAnimation() {
+        wingAnimator.speed = 0f;
     }
 }

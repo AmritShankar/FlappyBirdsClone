@@ -44,6 +44,14 @@ All significant project changes will be recorded here.
 * Difficulty increase notifications.
 * Collision flash feedback.
 
+
+
+* Cartoon-fantasy art direction.
+* Dedicated sprite sorting layers.
+* Original bird sprite sheet.
+* Wing-flap animation and Animator Controller.
+* Event-driven animation freezing.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -60,6 +68,12 @@ All significant project changes will be recorded here.
 
 * Replaced time-based obstacle spawning with distance-based spawning.
 * Synchronized obstacle movement speeds.
+
+
+
+* Replaced placeholder bird graphics with original artwork.
+* Updated scene colors to match the visual palette.
+* Organized artwork assets by responsibility.
 
 ### Fixed
 

@@ -87,3 +87,26 @@ obstacle spacing and height variation.
 
 Difficulty progression should remain fair, predictable
 and rewarding to master.
+[200~## 10. Art Direction
+
+### Visual Style
+- Stylized 2D cartoon artwork with light fantasy influences.
+- Expressive characters and distinctive silhouettes.
+- Rounded shapes and selective outlines.
+- Colorful, layered environments.
+
+### Design Principles
+- Prioritize gameplay readability.
+- Maintain consistent artwork across assets.
+- Separate decorative visuals from gameplay collisions.
+- Optimize artwork for mobile, web and desktop platforms.
+
+### Asset Strategy
+- Prefer original artwork and properly licensed assets.
+- Use transparent sprites and reusable animations.
+- Maintain consistent visual proportions and color palettes.
+- Document third-party asset sources and licenses.
+
+### Environment Direction
+- Begin with a bright forest environment.
+- Support additional biomes and themes in future expansions.

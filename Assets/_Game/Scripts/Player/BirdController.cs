@@ -19,6 +19,7 @@ public class BirdController : MonoBehaviour {
     public event Action CollisionDetected;
     public event Action PipePassed;
     public event Action FlapPerformed;
+    public event Action FlightStopped;
 
     private void Awake() {
         birdRigidbody = GetComponent<Rigidbody2D>();
@@ -90,6 +91,8 @@ public class BirdController : MonoBehaviour {
         birdRigidbody.simulated = false;
 
         enabled = false;
+
+        FlightStopped?.Invoke();
     }
 
     private void OnTriggerEnter2D(Collider2D other) {

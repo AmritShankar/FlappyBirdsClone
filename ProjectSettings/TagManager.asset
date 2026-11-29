@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -41,3 +41,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 2628596805
+    locked: 0
+  - name: Scenery
+    uniqueID: 600781249
+    locked: 0
+  - name: Obstacles
+    uniqueID: 2712878041
+    locked: 0
+  - name: Ground
+    uniqueID: 454590187
+    locked: 0
+  - name: Player
+    uniqueID: 2509632889
+    locked: 0
+  - name: Effects
+    uniqueID: 2483017489
+    locked: 0
+  - name: Foreground
+    uniqueID: 363548107
+    locked: 0
+  m_RenderingLayers:
+  - Default
