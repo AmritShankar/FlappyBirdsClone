@@ -31,6 +31,7 @@ public class PipeSpawner : MonoBehaviour {
     private PipeMovement lastSpawnedPipe;
     private float previousHeightOffset;
     private float currentMoveSpeed;
+    public float CurrentMoveSpeed => currentMoveSpeed;
     public event System.Action SpeedIncreased;
 
     private void Awake() {

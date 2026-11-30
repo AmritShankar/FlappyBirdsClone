@@ -52,6 +52,15 @@ All significant project changes will be recorded here.
 * Wing-flap animation and Animator Controller.
 * Event-driven animation freezing.
 
+
+
+* Original stylized pipe artwork.
+* 9-sliced obstacle sprites.
+* Layered forest environment artwork.
+* Reusable parallax scrolling component.
+* Seamless scrolling ground.
+* Difficulty-synchronized environmental movement.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -74,6 +83,11 @@ All significant project changes will be recorded here.
 * Replaced placeholder bird graphics with original artwork.
 * Updated scene colors to match the visual palette.
 * Organized artwork assets by responsibility.
+
+
+
+* Replaced placeholder obstacle and ground graphics.
+* Separated obstacle and ground visuals from collisions.
 
 ### Fixed
 
