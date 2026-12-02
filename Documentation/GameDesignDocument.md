@@ -110,3 +110,20 @@ and rewarding to master.
 ### Environment Direction
 - Begin with a bright forest environment.
 - Support additional biomes and themes in future expansions.
+## 11. Audio Direction
+
+### Background Music
+- Gentle, melodic forest-adventure soundtrack.
+- Music begins when gameplay starts.
+- Music should not overpower gameplay feedback.
+
+### Sound Effects
+- Lightweight wing-flap feedback.
+- Rewarding score chimes.
+- Distinct collision sounds.
+- Celebratory feedback for new records.
+
+### Audio Settings
+- Independent music and sound-effect volume controls.
+- Persistent local volume preferences.
+- Support for mobile, web and desktop playback.

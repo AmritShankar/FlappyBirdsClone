@@ -155,3 +155,27 @@
 - Introduce original game artwork and animations.
 - Implement scrolling environments and parallax.
 - Introduce sound effects and music.
+## 2026-12-02 — Particle Effects and Audio
+
+### Completed
+- Implemented flap particle effects.
+- Added score and collision particle bursts.
+- Introduced ambient forest particles.
+- Created reusable event-driven particle feedback.
+- Added original gameplay sound effects.
+- Introduced looping background music.
+- Implemented event-driven audio playback.
+- Prepared persistent music and SFX volume controls.
+
+### Decisions
+- Reuse existing particle systems and audio sources.
+- Keep particle effects independent of gameplay physics.
+- Use world-space simulation for gameplay particles.
+- Use lightweight 2D audio playback.
+- Preserve separate music and sound-effect volume settings.
+- Defer advanced audio mixing until required.
+
+### Next Steps
+- Redesign and polish the gameplay interface.
+- Implement main menu and settings interface.
+- Complete gameplay balancing and visual refinement.

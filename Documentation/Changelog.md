@@ -61,6 +61,18 @@ All significant project changes will be recorded here.
 * Seamless scrolling ground.
 * Difficulty-synchronized environmental movement.
 
+
+
+* Shared unlit particle material.
+* Flap, score and collision particle effects.
+* Ambient forest particles.
+* Event-driven particle feedback component.
+* Original gameplay sound effects.
+* Original looping forest soundtrack.
+* Event-driven audio feedback component.
+* Persistent music and SFX volume controls.
+* Editor-only best score reset for gameplay testing.
+
 ### Changed
 
 * Configured consistent line endings for project files.
