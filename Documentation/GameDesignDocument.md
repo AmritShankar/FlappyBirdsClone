@@ -127,3 +127,31 @@ and rewarding to master.
 - Independent music and sound-effect volume controls.
 - Persistent local volume preferences.
 - Support for mobile, web and desktop playback.
+## 12. User Interface and Navigation
+
+### Main Menu
+- Play button.
+- Settings access.
+- Persistent best score display.
+
+### Gameplay Interface
+- Ready instructions.
+- Live score display.
+- Difficulty increase notifications.
+
+### Game Over Interface
+- Final score and best score.
+- New-record feedback.
+- Play Again and Main Menu navigation.
+
+### Settings
+- Independent music and SFX volume controls.
+- Real-time audio previews.
+- Persistent preferences.
+- Reset-to-default functionality.
+
+### Visual Direction
+- Rounded, cartoon-fantasy interface elements.
+- Consistent colors and typography.
+- Subtle button animations and panel transitions.
+- Responsive landscape-oriented layouts.

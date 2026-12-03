@@ -179,3 +179,27 @@
 - Redesign and polish the gameplay interface.
 - Implement main menu and settings interface.
 - Complete gameplay balancing and visual refinement.
+## 2026-12-03 — Main Menu, Settings and UI Polish
+
+### Completed
+- Implemented the main menu and Menu game state.
+- Added navigation between menu, ready and game-over screens.
+- Implemented persistent music and sound-effect settings.
+- Added audio previews and reset-to-default controls.
+- Introduced original UI artwork.
+- Configured scalable 9-sliced buttons and panels.
+- Added reusable button interaction animations.
+- Added smooth panel entry transitions.
+- Integrated UI interaction sounds.
+
+### Decisions
+- Retain a single-scene menu architecture.
+- Treat settings as a sub-screen of the main menu.
+- Separate UI animations from navigation logic.
+- Reuse the existing audio and persistence systems.
+- Preserve a consistent cartoon-fantasy visual style.
+
+### Next Steps
+- Implement multi-parameter difficulty progression.
+- Complete gameplay balancing and visual refinement.
+- Prepare cross-platform builds and performance testing.

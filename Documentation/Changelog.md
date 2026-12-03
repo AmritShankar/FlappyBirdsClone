@@ -73,6 +73,18 @@ All significant project changes will be recorded here.
 * Persistent music and SFX volume controls.
 * Editor-only best score reset for gameplay testing.
 
+
+
+* Main menu and navigation system.
+* Menu game state.
+* Settings menu with persistent volume controls.
+* Music and sound-effect previews.
+* Reset-to-default settings functionality.
+* Original UI sprites.
+* Reusable button feedback animations.
+* Panel fade-in transitions.
+* UI interaction sound.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -100,6 +112,13 @@ All significant project changes will be recorded here.
 
 * Replaced placeholder obstacle and ground graphics.
 * Separated obstacle and ground visuals from collisions.
+
+
+
+* Updated restart navigation to bypass the main menu.
+* Redesigned the game-over interface.
+* Replaced placeholder UI graphics with themed artwork.
+* Standardized menu styling and typography.
 
 ### Fixed
 

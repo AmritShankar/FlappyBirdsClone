@@ -35,6 +35,9 @@ public class AudioFeedback : MonoBehaviour {
     [SerializeField]
     private AudioClip newRecordClip;
 
+    [SerializeField]
+    private AudioClip uiClickClip;
+
     public float MusicVolume => musicSource.volume;
     public float SfxVolume => sfxSource.volume;
 
@@ -144,6 +147,37 @@ public class AudioFeedback : MonoBehaviour {
         PlayerPrefs.Save();
     }
 
+
+    public void SetMusicPreview(bool play) {
+        if (!isActiveAndEnabled ||
+            gameManager.State != GameState.Menu) {
+            return;
+        }
+
+        if (play) {
+            if (!musicSource.isPlaying) {
+                musicSource.Play();
+            }
+        } else {
+            musicSource.Stop();
+        }
+    }
+
+    public void PlaySfxPreview() {
+        if (!isActiveAndEnabled ||
+            gameManager.State != GameState.Menu) {
+            return;
+        }
+
+        sfxSource.PlayOneShot(scoreClip, 0.8f);
+    }
+
+    public void ResetVolumeSettings() {
+        SetMusicVolume(DefaultMusicVolume);
+        SetSfxVolume(DefaultSfxVolume);
+    }
+
+
     private bool HasRequiredReferences() {
         return gameManager != null &&
                birdController != null &&
@@ -155,5 +189,12 @@ public class AudioFeedback : MonoBehaviour {
                scoreClip != null &&
                impactClip != null &&
                newRecordClip != null;
+    }
+
+    public void PlayUiClick() {
+        if (!isActiveAndEnabled || uiClickClip == null)
+            return;
+
+        sfxSource.PlayOneShot(uiClickClip, 0.5f);
     }
 }

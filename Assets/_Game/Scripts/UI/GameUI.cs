@@ -6,6 +6,13 @@ public class GameUI : MonoBehaviour {
     [SerializeField]
     private GameManager gameManager;
 
+    [Header("Main Menu UI")]
+    [SerializeField]
+    private GameObject mainMenuPanel;
+
+    [SerializeField]
+    private TMP_Text menuBestScoreText;
+
     [Header("Gameplay UI")]
     [SerializeField]
     private GameObject readyText;
@@ -28,13 +35,19 @@ public class GameUI : MonoBehaviour {
 
     private void OnEnable() {
         if (!HasRequiredReferences()) {
-            Debug.LogError("GameUI references are missing.", this);
+            Debug.LogError(
+                "GameUI references are missing.",
+                this
+            );
+
             enabled = false;
             return;
         }
 
         gameManager.StateChanged += UpdateUI;
+    }
 
+    private void Start() {
         UpdateUI(gameManager.State);
     }
 
@@ -45,16 +58,29 @@ public class GameUI : MonoBehaviour {
     }
 
     private void UpdateUI(GameState state) {
+        bool isMenu = state == GameState.Menu;
+        bool isReady = state == GameState.Ready;
+        bool isPlaying = state == GameState.Playing;
         bool isGameOver = state == GameState.GameOver;
 
-        readyText.SetActive(state == GameState.Ready);
-        scoreHUD.SetActive(!isGameOver);
+        mainMenuPanel.SetActive(isMenu);
+        readyText.SetActive(isReady);
+        scoreHUD.SetActive(isReady || isPlaying);
+
+        if (isMenu) {
+            UpdateMainMenuUI();
+        }
 
         if (isGameOver) {
             UpdateGameOverUI();
         }
 
         gameOverPanel.SetActive(isGameOver);
+    }
+
+    private void UpdateMainMenuUI() {
+        menuBestScoreText.text =
+            $"Best Score: {gameManager.BestScore}";
     }
 
     private void UpdateGameOverUI() {
@@ -66,6 +92,8 @@ public class GameUI : MonoBehaviour {
 
     private bool HasRequiredReferences() {
         return gameManager != null &&
+               mainMenuPanel != null &&
+               menuBestScoreText != null &&
                readyText != null &&
                scoreHUD != null &&
                gameOverPanel != null &&
