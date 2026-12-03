@@ -506,4 +506,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c8f15a01d5d4a74182a1dedb6cd192e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeMovement
+  upperPipe: {fileID: 7873568010418459845}
+  lowerPipe: {fileID: 6358601847739371853}
   despawnX: -11

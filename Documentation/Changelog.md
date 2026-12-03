@@ -85,6 +85,14 @@ All significant project changes will be recorded here.
 * Panel fade-in transitions.
 * UI interaction sound.
 
+
+
+* Multi-parameter difficulty progression.
+* Dynamic pipe gap configuration.
+* Progressive horizontal obstacle spacing.
+* Progressive vertical obstacle variation.
+* Configurable maximum difficulty level.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -119,6 +127,13 @@ All significant project changes will be recorded here.
 * Redesigned the game-over interface.
 * Replaced placeholder UI graphics with themed artwork.
 * Standardized menu styling and typography.
+
+
+
+* Replaced speed-only progression with multi-parameter difficulty.
+* Updated difficulty notification feedback.
+* Extended PipeMovement to configure obstacle geometry.
+* Reorganized PipeSpawner difficulty settings.
 
 ### Fixed
 

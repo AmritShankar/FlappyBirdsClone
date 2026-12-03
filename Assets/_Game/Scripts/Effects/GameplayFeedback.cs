@@ -42,7 +42,7 @@ public class GameplayFeedback : MonoBehaviour {
         impactFlash.alpha = 0f;
 
         gameManager.StateChanged += HandleStateChanged;
-        pipeSpawner.SpeedIncreased += ShowSpeedNotice;
+        pipeSpawner.DifficultyIncreased += ShowSpeedNotice;
     }
 
     private void OnDisable() {
@@ -50,7 +50,7 @@ public class GameplayFeedback : MonoBehaviour {
             gameManager.StateChanged -= HandleStateChanged;
 
         if (pipeSpawner != null)
-            pipeSpawner.SpeedIncreased -= ShowSpeedNotice;
+            pipeSpawner.DifficultyIncreased -= ShowSpeedNotice;
 
         StopAllCoroutines();
         speedNoticeRoutine = null;

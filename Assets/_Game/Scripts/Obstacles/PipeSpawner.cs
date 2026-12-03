@@ -1,47 +1,80 @@
 
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class PipeSpawner : MonoBehaviour {
+    [Header("Prefab Reference")]
     [SerializeField]
     private PipeMovement pipePrefab;
 
-    [Header("Spawn Settings")]
+    [Header("Difficulty Progression")]
+    [SerializeField, Min(1)]
+    private int pointsPerLevel = 5;
+
+    [SerializeField, Min(1)]
+    private int maxDifficultyLevel = 6;
+
+    [Header("Movement Speed")]
     [SerializeField, Min(0.1f)]
+    private float initialMoveSpeed = 3.5f;
+
+    [SerializeField, Min(0.1f)]
+    private float maximumMoveSpeed = 5f;
+
+    [Header("Pipe Gap")]
+    [SerializeField, Min(0.8f)]
+    private float initialGapSize = 2.7f;
+
+    [SerializeField, Min(0.8f)]
+    private float minimumGapSize = 2.1f;
+
+    [Header("Horizontal Spacing")]
+    [SerializeField, Min(2.2f)]
     private float pipeSpacing = 7f;
 
+    [SerializeField, Min(2.2f)]
+    private float minimumPipeSpacing = 6.1f;
+
+    [Header("Vertical Variation")]
     [SerializeField, Min(0f)]
     private float verticalSpawnRange = 1.5f;
 
     [SerializeField, Min(0f)]
     private float maxHeightDifference = 1.25f;
 
-    [Header("Difficulty Settings")]
-    [SerializeField, Min(0.1f)]
-    private float initialMoveSpeed = 3.5f;
-
-    [SerializeField, Min(1)]
-    private int pointsPerLevel = 5;
-
     [SerializeField, Min(0f)]
-    private float speedIncreasePerLevel = 0.25f;
-
-    [SerializeField, Min(0f)]
-    private float maxSpeedIncrease = 1.5f;
+    private float advancedHeightDifference = 1.55f;
 
     private PipeMovement lastSpawnedPipe;
+
     private float previousHeightOffset;
+
     private float currentMoveSpeed;
+    private float currentGapSize;
+    private float currentPipeSpacing;
+    private float currentHeightDifference;
+
+    public int DifficultyLevel { get; private set; }
+
     public float CurrentMoveSpeed => currentMoveSpeed;
-    public event System.Action SpeedIncreased;
+
+    public event Action DifficultyIncreased;
 
     private void Awake() {
+        ApplyDifficultyLevel(0);
+
         enabled = false;
     }
 
     private void FixedUpdate() {
-        if (lastSpawnedPipe != null &&
-            transform.position.x - lastSpawnedPipe.PositionX < pipeSpacing) {
-            return;
+        if (lastSpawnedPipe != null) {
+            float distanceTravelled =
+                transform.position.x -
+                lastSpawnedPipe.PositionX;
+
+            if (distanceTravelled < currentPipeSpacing)
+                return;
         }
 
         SpawnPipePair(GetNextHeightOffset());
@@ -50,12 +83,14 @@ public class PipeSpawner : MonoBehaviour {
     private float GetNextHeightOffset() {
         float minHeight = Mathf.Max(
             -verticalSpawnRange,
-            previousHeightOffset - maxHeightDifference
+            previousHeightOffset -
+            currentHeightDifference
         );
 
         float maxHeight = Mathf.Min(
             verticalSpawnRange,
-            previousHeightOffset + maxHeightDifference
+            previousHeightOffset +
+            currentHeightDifference
         );
 
         return Random.Range(minHeight, maxHeight);
@@ -63,6 +98,7 @@ public class PipeSpawner : MonoBehaviour {
 
     private void SpawnPipePair(float heightOffset) {
         Vector3 spawnPosition = transform.position;
+
         spawnPosition.y += heightOffset;
 
         lastSpawnedPipe = Instantiate(
@@ -72,18 +108,29 @@ public class PipeSpawner : MonoBehaviour {
             transform
         );
 
+        lastSpawnedPipe.SetGapSize(currentGapSize);
         lastSpawnedPipe.SetMoveSpeed(currentMoveSpeed);
 
         previousHeightOffset = heightOffset;
     }
 
     public void StartSpawning() {
-        if (pipePrefab == null) {
-            Debug.LogError("Pipe prefab is not assigned.", this);
+        if (enabled)
+            return;
+
+        if (pipePrefab == null ||
+            !pipePrefab.HasGapReferences) {
+            Debug.LogError(
+                "Pipe prefab or its geometry references are missing.",
+                this
+            );
+
             return;
         }
 
-        currentMoveSpeed = initialMoveSpeed;
+        ApplyDifficultyLevel(0);
+
+        previousHeightOffset = 0f;
 
         SpawnPipePair(0f);
 
@@ -94,7 +141,8 @@ public class PipeSpawner : MonoBehaviour {
         enabled = false;
 
         foreach (Transform pipe in transform) {
-            if (pipe.TryGetComponent(out PipeMovement movement)) {
+            if (pipe.TryGetComponent(
+                out PipeMovement movement)) {
                 movement.enabled = false;
             }
         }
@@ -104,32 +152,59 @@ public class PipeSpawner : MonoBehaviour {
         if (!enabled)
             return;
 
-        int difficultyLevel = score / pointsPerLevel;
-
-        float speedIncrease = Mathf.Min(
-            difficultyLevel * speedIncreasePerLevel,
-            maxSpeedIncrease
+        int newLevel = Mathf.Clamp(
+            score / pointsPerLevel,
+            0,
+            maxDifficultyLevel
         );
 
-        float newMoveSpeed = initialMoveSpeed + speedIncrease;
-
-        if (Mathf.Approximately(currentMoveSpeed, newMoveSpeed))
+        if (newLevel <= DifficultyLevel)
             return;
 
-        bool speedIncreased = newMoveSpeed > currentMoveSpeed;
+        ApplyDifficultyLevel(newLevel);
 
-        currentMoveSpeed = newMoveSpeed;
+        UpdateActivePipeSpeeds();
 
-        // Synchronize active obstacles to preserve their spacing.
+        DifficultyIncreased?.Invoke();
+    }
+
+    private void ApplyDifficultyLevel(int level) {
+        DifficultyLevel = level;
+
+        float progress =
+            (float)level / maxDifficultyLevel;
+
+        currentMoveSpeed = Mathf.Lerp(
+            initialMoveSpeed,
+            maximumMoveSpeed,
+            progress
+        );
+
+        currentGapSize = Mathf.Lerp(
+            initialGapSize,
+            minimumGapSize,
+            progress
+        );
+
+        currentPipeSpacing = Mathf.Lerp(
+            pipeSpacing,
+            minimumPipeSpacing,
+            progress
+        );
+
+        currentHeightDifference = Mathf.Lerp(
+            maxHeightDifference,
+            advancedHeightDifference,
+            progress
+        );
+    }
+
+    private void UpdateActivePipeSpeeds() {
         foreach (Transform pipe in transform) {
-            if (pipe.TryGetComponent(out PipeMovement movement)) {
+            if (pipe.TryGetComponent(
+                out PipeMovement movement)) {
                 movement.SetMoveSpeed(currentMoveSpeed);
             }
         }
-
-        if (speedIncreased) {
-            SpeedIncreased?.Invoke();
-        }
     }
 }
-

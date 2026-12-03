@@ -74,84 +74,129 @@ Android, Web and Windows PC.
 
 Simple controls, satisfying gameplay, accessible design, polished feedback and high replayability.
 
-## 9. Difficulty Progression
+## 9\. Difficulty Progression
 
-Difficulty increases with the player's score.
+\### Difficulty Progression
 
-The initial implementation gradually increases obstacle
-movement speed while preserving consistent player controls,
-pipe gaps and spatial spacing.
 
-Future refinements may introduce variable gap sizes,
-obstacle spacing and height variation.
 
-Difficulty progression should remain fair, predictable
-and rewarding to master.
-[200~## 10. Art Direction
+Difficulty increases every five points and reaches its
+
+maximum at Level 6.
+
+
+
+| Parameter | Initial | Maximum Difficulty |
+
+|---|---:|---:|
+
+| Movement Speed | 3.5 | 5.0 |
+
+| Pipe Gap | 2.7 | 2.1 |
+
+| Horizontal Spacing | 7.0 | 6.1 |
+
+| Maximum Height Difference | 1.25 | 1.55 |
+
+
+
+The player's movement and physics remain consistent
+
+throughout the gameplay session.
+
+
+
+Existing obstacle geometry remains unchanged when
+
+difficulty increases. Updated geometry is applied to
+
+new obstacles.
+
+
+
+Scoring continues indefinitely after maximum
+
+difficulty is reached.
+
 
 ### Visual Style
-- Stylized 2D cartoon artwork with light fantasy influences.
-- Expressive characters and distinctive silhouettes.
-- Rounded shapes and selective outlines.
-- Colorful, layered environments.
+
+* Stylized 2D cartoon artwork with light fantasy influences.
+* Expressive characters and distinctive silhouettes.
+* Rounded shapes and selective outlines.
+* Colorful, layered environments.
 
 ### Design Principles
-- Prioritize gameplay readability.
-- Maintain consistent artwork across assets.
-- Separate decorative visuals from gameplay collisions.
-- Optimize artwork for mobile, web and desktop platforms.
+
+* Prioritize gameplay readability.
+* Maintain consistent artwork across assets.
+* Separate decorative visuals from gameplay collisions.
+* Optimize artwork for mobile, web and desktop platforms.
 
 ### Asset Strategy
-- Prefer original artwork and properly licensed assets.
-- Use transparent sprites and reusable animations.
-- Maintain consistent visual proportions and color palettes.
-- Document third-party asset sources and licenses.
+
+* Prefer original artwork and properly licensed assets.
+* Use transparent sprites and reusable animations.
+* Maintain consistent visual proportions and color palettes.
+* Document third-party asset sources and licenses.
 
 ### Environment Direction
-- Begin with a bright forest environment.
-- Support additional biomes and themes in future expansions.
-## 11. Audio Direction
+
+* Begin with a bright forest environment.
+* Support additional biomes and themes in future expansions.
+
+## 11\. Audio Direction
 
 ### Background Music
-- Gentle, melodic forest-adventure soundtrack.
-- Music begins when gameplay starts.
-- Music should not overpower gameplay feedback.
+
+* Gentle, melodic forest-adventure soundtrack.
+* Music begins when gameplay starts.
+* Music should not overpower gameplay feedback.
 
 ### Sound Effects
-- Lightweight wing-flap feedback.
-- Rewarding score chimes.
-- Distinct collision sounds.
-- Celebratory feedback for new records.
+
+* Lightweight wing-flap feedback.
+* Rewarding score chimes.
+* Distinct collision sounds.
+* Celebratory feedback for new records.
 
 ### Audio Settings
-- Independent music and sound-effect volume controls.
-- Persistent local volume preferences.
-- Support for mobile, web and desktop playback.
-## 12. User Interface and Navigation
+
+* Independent music and sound-effect volume controls.
+* Persistent local volume preferences.
+* Support for mobile, web and desktop playback.
+
+## 12\. User Interface and Navigation
 
 ### Main Menu
-- Play button.
-- Settings access.
-- Persistent best score display.
+
+* Play button.
+* Settings access.
+* Persistent best score display.
 
 ### Gameplay Interface
-- Ready instructions.
-- Live score display.
-- Difficulty increase notifications.
+
+* Ready instructions.
+* Live score display.
+* Difficulty increase notifications.
 
 ### Game Over Interface
-- Final score and best score.
-- New-record feedback.
-- Play Again and Main Menu navigation.
+
+* Final score and best score.
+* New-record feedback.
+* Play Again and Main Menu navigation.
 
 ### Settings
-- Independent music and SFX volume controls.
-- Real-time audio previews.
-- Persistent preferences.
-- Reset-to-default functionality.
+
+* Independent music and SFX volume controls.
+* Real-time audio previews.
+* Persistent preferences.
+* Reset-to-default functionality.
 
 ### Visual Direction
-- Rounded, cartoon-fantasy interface elements.
-- Consistent colors and typography.
-- Subtle button animations and panel transitions.
-- Responsive landscape-oriented layouts.
+
+* Rounded, cartoon-fantasy interface elements.
+* Consistent colors and typography.
+* Subtle button animations and panel transitions.
+* Responsive landscape-oriented layouts.
+

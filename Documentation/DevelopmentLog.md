@@ -203,3 +203,28 @@
 - Implement multi-parameter difficulty progression.
 - Complete gameplay balancing and visual refinement.
 - Prepare cross-platform builds and performance testing.
+## 2026-12-03 — Multi-Parameter Difficulty and Gameplay Balancing
+
+### Completed
+- Implemented dynamic pipe gap sizes.
+- Introduced progressive horizontal obstacle spacing.
+- Added progressive vertical height variation.
+- Implemented capped difficulty levels.
+- Synchronized movement speed across active obstacles.
+- Preserved existing obstacle geometry during difficulty changes.
+- Updated difficulty notifications.
+- Defined initial and maximum difficulty parameters.
+
+### Decisions
+- Preserve consistent player controls.
+- Increase difficulty every five points.
+- Cap difficulty at Level 6.
+- Apply gap and height changes only to newly spawned obstacles.
+- Retain configurable difficulty values in the Inspector.
+- Prioritize reasonably navigable obstacle transitions.
+
+### Next Steps
+- Cross-platform testing.
+- Responsive camera and UI adjustments.
+- Performance profiling and optimization.
+- Release build preparation.
