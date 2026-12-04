@@ -11,8 +11,10 @@ public class PipeMovement : MonoBehaviour {
     private BoxCollider2D lowerPipe;
 
     [Header("Movement Settings")]
-    [SerializeField]
-    private float despawnX = -11f;
+    [SerializeField, Min(0f)]
+    private float despawnPadding = 2.1f;
+
+    private ResponsiveCamera responsiveCamera;
 
     private Rigidbody2D pipeRigidbody;
 
@@ -26,7 +28,13 @@ public class PipeMovement : MonoBehaviour {
     }
 
     private void FixedUpdate() {
-        if (PositionX <= despawnX) {
+        if (responsiveCamera == null)
+            return;
+
+        float despawnPosition =
+            responsiveCamera.LeftEdge - despawnPadding;
+
+        if (PositionX <= despawnPosition) {
             Destroy(gameObject);
         }
     }
@@ -72,5 +80,9 @@ public class PipeMovement : MonoBehaviour {
         position.y = positionY;
 
         target.localPosition = position;
+    }
+
+    public void SetViewport(ResponsiveCamera viewport) {
+        responsiveCamera = viewport;
     }
 }

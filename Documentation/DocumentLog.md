@@ -43,3 +43,29 @@
 - Introduce particles and environmental effects.
 - Implement sound effects and music.
 - Polish gameplay UI and menus.
+## 2026-12-04 — Responsive Display and Cross-Platform Input
+
+### Completed
+- Implemented borderless responsive camera adaptation.
+- Preserved the bird's relative horizontal screen position.
+- Added camera-relative obstacle spawning and despawning.
+- Implemented dynamically extended parallax layers.
+- Added responsive ambient particle positioning.
+- Refined gameplay input handling.
+- Added gamepad flap input.
+- Added reusable mobile safe-area layout support.
+- Configured keyboard and controller UI navigation.
+- Prepared Device Simulator compatibility.
+
+### Decisions
+- Prefer full-screen adaptation over letterboxing.
+- Preserve the original vertical gameplay dimensions.
+- Keep physics independent of input detection.
+- Allow scenery to extend beyond the UI safe area.
+- Reuse existing menu and animation components.
+
+### Next Steps
+- Profile CPU and GPU performance.
+- Analyze memory usage and rendering costs.
+- Implement obstacle object pooling.
+- Generate platform-specific builds.

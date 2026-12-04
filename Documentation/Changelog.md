@@ -93,6 +93,17 @@ All significant project changes will be recorded here.
 * Progressive vertical obstacle variation.
 * Configurable maximum difficulty level.
 
+
+
+* Borderless responsive camera support.
+* Dynamic environment tile coverage.
+* Camera-relative obstacle boundaries.
+* Gamepad gameplay input.
+* Mobile safe-area UI component.
+* Explicit keyboard and controller menu navigation.
+* Automatic initial UI selection.
+* Device Simulator compatibility.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -134,6 +145,14 @@ All significant project changes will be recorded here.
 * Updated difficulty notification feedback.
 * Extended PipeMovement to configure obstacle geometry.
 * Reorganized PipeSpawner difficulty settings.
+
+
+
+* Updated gameplay input to use PassThrough actions.
+* Added press filtering and same-frame input deduplication.
+* Updated obstacle spawning and despawning boundaries.
+* Updated parallax scrolling for wider displays.
+* Reorganized UI content into safe-area containers.
 
 ### Fixed
 

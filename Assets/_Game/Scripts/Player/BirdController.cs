@@ -20,6 +20,7 @@ public class BirdController : MonoBehaviour {
     public event Action PipePassed;
     public event Action FlapPerformed;
     public event Action FlightStopped;
+    private int lastFlapInputFrame = -1;
 
     private void Awake() {
         birdRigidbody = GetComponent<Rigidbody2D>();
@@ -27,11 +28,15 @@ public class BirdController : MonoBehaviour {
         // Keep the bird stationary until gameplay begins.
         birdRigidbody.simulated = false;
 
-        flapAction = new InputAction("Flap", InputActionType.Button);
+        flapAction = new InputAction( 
+            "Flap",
+            InputActionType.PassThrough
+        );
 
         flapAction.AddBinding("<Keyboard>/space");
         flapAction.AddBinding("<Mouse>/leftButton");
         flapAction.AddBinding("<Touchscreen>/primaryTouch/press");
+        flapAction.AddBinding("<Gamepad>/buttonSouth");
 
         flapAction.performed += OnFlapPerformed;
     }
@@ -50,7 +55,16 @@ public class BirdController : MonoBehaviour {
         flapAction.Dispose();
     }
 
-    private void OnFlapPerformed(InputAction.CallbackContext context) {
+    private void OnFlapPerformed(
+    InputAction.CallbackContext context) {
+        if (context.ReadValue<float>() < 0.5f)
+            return;
+
+        if (lastFlapInputFrame == Time.frameCount)
+            return;
+
+        lastFlapInputFrame = Time.frameCount;
+
         FlapPressed?.Invoke();
     }
 
@@ -99,6 +113,12 @@ public class BirdController : MonoBehaviour {
         if (other.TryGetComponent(out PipeScoreTrigger scoreTrigger)
             && scoreTrigger.TryAwardScore()) {
             PipePassed?.Invoke();
+        }
+    }
+
+    private void OnApplicationFocus(bool hasFocus) {
+        if (!hasFocus) {
+            flapRequested = false;
         }
     }
 }

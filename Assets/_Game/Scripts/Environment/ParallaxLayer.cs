@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ParallaxLayer : MonoBehaviour {
@@ -10,6 +11,9 @@ public class ParallaxLayer : MonoBehaviour {
     private PipeSpawner pipeSpawner;
 
     [SerializeField]
+    private ResponsiveCamera responsiveCamera;
+
+    [SerializeField]
     private SpriteRenderer tileA;
 
     [SerializeField]
@@ -19,51 +23,151 @@ public class ParallaxLayer : MonoBehaviour {
     [SerializeField, Range(0f, 1f)]
     private float speedMultiplier = 0.2f;
 
-    private Vector3 startPosition;
+    private readonly List<SpriteRenderer> tiles =
+        new List<SpriteRenderer>();
+
+    private Vector3 originalPosition;
+
     private float tileWidth;
+    private float originalLeftEdge;
     private float scrollOffset;
 
+    private float previousLeftEdge;
+    private float previousRightEdge;
+
+    private bool layoutInitialized;
+
     private void Awake() {
-        if (gameManager == null ||
-            pipeSpawner == null ||
-            tileA == null ||
-            tileB == null ||
-            tileA.sprite == null ||
-            tileB.sprite != tileA.sprite) {
-            Debug.LogError("ParallaxLayer references are invalid.", this);
+        if (!HasRequiredReferences()) {
+            Debug.LogError(
+                "ParallaxLayer configuration is invalid.",
+                this
+            );
+
             enabled = false;
             return;
         }
 
-        startPosition = tileA.transform.localPosition;
-        tileWidth = tileA.sprite.bounds.size.x;
+        originalPosition = tileA.transform.position;
 
-        UpdateTilePositions();
+        tileWidth = tileA.bounds.size.x;
+
+        if (tileWidth <= 0f) {
+            Debug.LogError(
+                "Parallax tile width must be positive.",
+                this
+            );
+
+            enabled = false;
+            return;
+        }
+
+        originalLeftEdge =
+            originalPosition.x - tileWidth * 0.5f;
+
+        tiles.Add(tileA);
+        tiles.Add(tileB);
     }
 
     private void LateUpdate() {
-        if (gameManager.State != GameState.Playing)
+        if (responsiveCamera.VisibleWidth <= 0f)
             return;
 
-        float scrollSpeed =
-            pipeSpawner.CurrentMoveSpeed * speedMultiplier;
+        bool isPlaying =
+            gameManager.State == GameState.Playing;
 
-        scrollOffset = Mathf.Repeat(
-            scrollOffset + scrollSpeed * Time.deltaTime,
-            tileWidth
-        );
+        float leftEdge = responsiveCamera.LeftEdge;
+        float rightEdge = responsiveCamera.RightEdge;
+
+        bool layoutChanged =
+            !layoutInitialized ||
+            !Mathf.Approximately(
+                leftEdge, previousLeftEdge) ||
+            !Mathf.Approximately(
+                rightEdge, previousRightEdge);
+
+        if (!isPlaying && !layoutChanged)
+            return;
+
+        if (isPlaying) {
+            float scrollSpeed =
+                pipeSpawner.CurrentMoveSpeed *
+                speedMultiplier;
+
+            scrollOffset = Mathf.Repeat(
+                scrollOffset +
+                scrollSpeed * Time.deltaTime,
+                tileWidth
+            );
+        }
+
+        if (layoutChanged) {
+            UpdateTileCount();
+
+            previousLeftEdge = leftEdge;
+            previousRightEdge = rightEdge;
+            layoutInitialized = true;
+        }
 
         UpdateTilePositions();
     }
 
+    private void UpdateTileCount() {
+        int requiredTiles = Mathf.CeilToInt(
+            responsiveCamera.VisibleWidth / tileWidth
+        ) + 1;
+
+        while (tiles.Count < requiredTiles) {
+            SpriteRenderer newTile = Instantiate(
+                tileA,
+                transform
+            );
+
+            newTile.name = $"Tile_{tiles.Count + 1}";
+
+            tiles.Add(newTile);
+        }
+
+        for (int i = 0; i < tiles.Count; i++) {
+            tiles[i].gameObject.SetActive(
+                i < requiredTiles
+            );
+        }
+    }
+
     private void UpdateTilePositions() {
-        Vector3 position = startPosition;
-        position.x -= scrollOffset;
+        float leftEdge = responsiveCamera.LeftEdge;
 
-        tileA.transform.localPosition = position;
+        float offsetFromTileEdge = Mathf.Repeat(
+            leftEdge - originalLeftEdge + scrollOffset,
+            tileWidth
+        );
 
-        position.x += tileWidth;
+        float firstTileCenter =
+            leftEdge - offsetFromTileEdge +
+            tileWidth * 0.5f;
 
-        tileB.transform.localPosition = position;
+        for (int i = 0; i < tiles.Count; i++) {
+            if (!tiles[i].gameObject.activeSelf)
+                continue;
+
+            Vector3 position = originalPosition;
+
+            position.x =
+                firstTileCenter + i * tileWidth;
+
+            tiles[i].transform.position = position;
+        }
+    }
+
+    private bool HasRequiredReferences() {
+        return gameManager != null &&
+               pipeSpawner != null &&
+               responsiveCamera != null &&
+               tileA != null &&
+               tileB != null &&
+               tileA != tileB &&
+               tileA.sprite != null &&
+               tileB.sprite == tileA.sprite;
     }
 }

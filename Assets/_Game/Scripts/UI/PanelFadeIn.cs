@@ -1,6 +1,8 @@
 
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class PanelFadeIn : MonoBehaviour {
@@ -9,6 +11,9 @@ public class PanelFadeIn : MonoBehaviour {
 
     private CanvasGroup canvasGroup;
     private Coroutine fadeRoutine;
+
+    [SerializeField]
+    private Selectable firstSelected;
 
     private void Awake() {
         canvasGroup = GetComponent<CanvasGroup>();
@@ -19,13 +24,15 @@ public class PanelFadeIn : MonoBehaviour {
     }
 
     private void OnDisable() {
-        if (fadeRoutine != null) {
-            StopCoroutine(fadeRoutine);
-            fadeRoutine = null;
-        }
+        if (EventSystem.current != null) {
+            GameObject selected =
+                EventSystem.current.currentSelectedGameObject;
 
-        canvasGroup.alpha = 1f;
-        canvasGroup.interactable = true;
+            if (selected != null &&
+                selected.transform.IsChildOf(transform)) {
+                EventSystem.current.SetSelectedGameObject(null);
+            }
+        }
     }
 
     private IEnumerator FadeIn() {
@@ -52,6 +59,15 @@ public class PanelFadeIn : MonoBehaviour {
 
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
+
+        if (firstSelected != null &&
+            firstSelected.IsActive() &&
+            firstSelected.IsInteractable() &&
+            EventSystem.current != null) {
+            EventSystem.current.SetSelectedGameObject(
+                firstSelected.gameObject
+            );
+        }
 
         fadeRoutine = null;
     }

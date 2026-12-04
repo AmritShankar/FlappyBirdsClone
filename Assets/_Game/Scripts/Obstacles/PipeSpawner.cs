@@ -8,6 +8,15 @@ public class PipeSpawner : MonoBehaviour {
     [SerializeField]
     private PipeMovement pipePrefab;
 
+    [Header("Viewport Settings")]
+    [SerializeField]
+    private ResponsiveCamera responsiveCamera;
+
+    [SerializeField, Min(0f)]
+    private float spawnPadding = 1.6f;
+
+    private float SpawnX => responsiveCamera.RightEdge + spawnPadding;
+
     [Header("Difficulty Progression")]
     [SerializeField, Min(1)]
     private int pointsPerLevel = 5;
@@ -68,16 +77,23 @@ public class PipeSpawner : MonoBehaviour {
     }
 
     private void FixedUpdate() {
-        if (lastSpawnedPipe != null) {
-            float distanceTravelled =
-                transform.position.x -
-                lastSpawnedPipe.PositionX;
-
-            if (distanceTravelled < currentPipeSpacing)
-                return;
+        if (lastSpawnedPipe == null) {
+            SpawnPipePair(GetNextHeightOffset(), SpawnX);
+            return;
         }
 
-        SpawnPipePair(GetNextHeightOffset());
+        float nextSpawnX =
+            lastSpawnedPipe.PositionX + currentPipeSpacing;
+
+        while (nextSpawnX <= SpawnX) {
+            SpawnPipePair(
+                GetNextHeightOffset(),
+                nextSpawnX
+            );
+
+            nextSpawnX =
+                lastSpawnedPipe.PositionX + currentPipeSpacing;
+        }
     }
 
     private float GetNextHeightOffset() {
@@ -96,10 +112,14 @@ public class PipeSpawner : MonoBehaviour {
         return Random.Range(minHeight, maxHeight);
     }
 
-    private void SpawnPipePair(float heightOffset) {
-        Vector3 spawnPosition = transform.position;
-
-        spawnPosition.y += heightOffset;
+    private void SpawnPipePair(
+     float heightOffset,
+     float spawnX) {
+        Vector3 spawnPosition = new Vector3(
+            spawnX,
+            transform.position.y + heightOffset,
+            transform.position.z
+        );
 
         lastSpawnedPipe = Instantiate(
             pipePrefab,
@@ -108,6 +128,7 @@ public class PipeSpawner : MonoBehaviour {
             transform
         );
 
+        lastSpawnedPipe.SetViewport(responsiveCamera);
         lastSpawnedPipe.SetGapSize(currentGapSize);
         lastSpawnedPipe.SetMoveSpeed(currentMoveSpeed);
 
@@ -119,9 +140,12 @@ public class PipeSpawner : MonoBehaviour {
             return;
 
         if (pipePrefab == null ||
-            !pipePrefab.HasGapReferences) {
+            !pipePrefab.HasGapReferences ||
+            responsiveCamera == null ||
+            !responsiveCamera.isActiveAndEnabled ||
+            responsiveCamera.VisibleWidth <= 0f) {
             Debug.LogError(
-                "Pipe prefab or its geometry references are missing.",
+                "PipeSpawner configuration is invalid.",
                 this
             );
 
@@ -132,7 +156,7 @@ public class PipeSpawner : MonoBehaviour {
 
         previousHeightOffset = 0f;
 
-        SpawnPipePair(0f);
+        SpawnPipePair(0f, SpawnX);
 
         enabled = true;
     }
