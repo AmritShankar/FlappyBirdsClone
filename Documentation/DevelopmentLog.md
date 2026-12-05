@@ -228,3 +228,27 @@
 - Responsive camera and UI adjustments.
 - Performance profiling and optimization.
 - Release build preparation.
+## 2026-12-05 — Performance Profiling and Object Pooling
+
+### Completed
+- Established an initial Unity Profiler baseline.
+- Investigated CPU, rendering and memory performance.
+- Implemented obstacle object pooling.
+- Added configurable pool prewarming and capacity.
+- Implemented pooled obstacle state resetting.
+- Added active obstacle lifecycle management.
+- Centralized offscreen obstacle recycling.
+- Preserved responsive spawning and difficulty progression.
+
+### Decisions
+- Use Unity's built-in ObjectPool<T>.
+- Prewarm ten obstacle instances.
+- Retain a maximum of sixteen inactive pooled obstacles.
+- Track active obstacles separately.
+- Preserve visible obstacles during game over.
+- Keep obstacle pools local to the gameplay scene.
+
+### Next Steps
+- Compare performance before and after pooling.
+- Prepare Windows, Android and Web builds.
+- Profile standalone applications on target devices.

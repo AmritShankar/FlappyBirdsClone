@@ -10,6 +10,11 @@ public class PipeScoreTrigger : MonoBehaviour {
             return false;
 
         hasAwardedScore = true;
+
         return true;
+    }
+
+    public void ResetScore() {
+        hasAwardedScore = false;
     }
 }

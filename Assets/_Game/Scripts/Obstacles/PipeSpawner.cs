@@ -1,6 +1,8 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 using Random = UnityEngine.Random;
 
 public class PipeSpawner : MonoBehaviour {
@@ -15,7 +17,15 @@ public class PipeSpawner : MonoBehaviour {
     [SerializeField, Min(0f)]
     private float spawnPadding = 1.6f;
 
-    private float SpawnX => responsiveCamera.RightEdge + spawnPadding;
+    [SerializeField, Min(0f)]
+    private float despawnPadding = 2.1f;
+
+    [Header("Pool Settings")]
+    [SerializeField, Min(1)]
+    private int prewarmCount = 10;
+
+    [SerializeField, Min(1)]
+    private int maxPoolSize = 16;
 
     [Header("Difficulty Progression")]
     [SerializeField, Min(1)]
@@ -55,6 +65,11 @@ public class PipeSpawner : MonoBehaviour {
     [SerializeField, Min(0f)]
     private float advancedHeightDifference = 1.55f;
 
+    private ObjectPool<PipeMovement> pipePool;
+
+    private readonly List<PipeMovement> activePipes =
+        new List<PipeMovement>(16);
+
     private PipeMovement lastSpawnedPipe;
 
     private float previousHeightOffset;
@@ -70,15 +85,48 @@ public class PipeSpawner : MonoBehaviour {
 
     public event Action DifficultyIncreased;
 
+    private float SpawnX =>
+        responsiveCamera.RightEdge + spawnPadding;
+
+    private float DespawnX =>
+        responsiveCamera.LeftEdge - despawnPadding;
+
     private void Awake() {
+        enabled = false;
+
         ApplyDifficultyLevel(0);
 
-        enabled = false;
+        if (pipePrefab == null ||
+            !pipePrefab.gameObject.activeSelf ||
+            !pipePrefab.HasRequiredReferences) {
+            Debug.LogError(
+                "Pipe prefab configuration is invalid.",
+                this
+            );
+
+            return;
+        }
+
+        InitializePool();
+    }
+
+    private void OnDestroy() {
+        pipePool?.Clear();
+        pipePool = null;
+
+        activePipes.Clear();
+        lastSpawnedPipe = null;
     }
 
     private void FixedUpdate() {
+        ReleaseOffscreenPipes();
+
         if (lastSpawnedPipe == null) {
-            SpawnPipePair(GetNextHeightOffset(), SpawnX);
+            SpawnPipePair(
+                GetNextHeightOffset(),
+                SpawnX
+            );
+
             return;
         }
 
@@ -92,7 +140,104 @@ public class PipeSpawner : MonoBehaviour {
             );
 
             nextSpawnX =
-                lastSpawnedPipe.PositionX + currentPipeSpacing;
+                lastSpawnedPipe.PositionX +
+                currentPipeSpacing;
+        }
+    }
+
+    private void InitializePool() {
+        int capacity = Mathf.Clamp(
+            prewarmCount,
+            1,
+            Mathf.Max(1, maxPoolSize)
+        );
+
+        pipePool = new ObjectPool<PipeMovement>(
+            createFunc: CreatePipe,
+            actionOnGet: null,
+            actionOnRelease: ReturnPipe,
+            actionOnDestroy: DestroyPipe,
+            collectionCheck: true,
+            defaultCapacity: capacity,
+            maxSize: Mathf.Max(1, maxPoolSize)
+        );
+
+        PrewarmPool(capacity);
+    }
+
+    private void PrewarmPool(int count) {
+        PipeMovement[] prewarmedPipes =
+            new PipeMovement[count];
+
+        for (int i = 0; i < count; i++) {
+            prewarmedPipes[i] = pipePool.Get();
+        }
+
+        for (int i = 0; i < count; i++) {
+            pipePool.Release(prewarmedPipes[i]);
+        }
+    }
+
+    private PipeMovement CreatePipe() {
+        PipeMovement pipe = Instantiate(
+            pipePrefab,
+            transform
+        );
+
+        pipe.Deactivate();
+
+        return pipe;
+    }
+
+    private static void ReturnPipe(PipeMovement pipe) {
+        pipe.Deactivate();
+    }
+
+    private static void DestroyPipe(PipeMovement pipe) {
+        if (pipe != null) {
+            Destroy(pipe.gameObject);
+        }
+    }
+
+    private void SpawnPipePair(
+        float heightOffset,
+        float spawnX) {
+        Vector3 spawnPosition = new Vector3(
+            spawnX,
+            transform.position.y + heightOffset,
+            transform.position.z
+        );
+
+        PipeMovement pipe = pipePool.Get();
+
+        pipe.PrepareForSpawn(
+            spawnPosition,
+            currentGapSize,
+            currentMoveSpeed
+        );
+
+        activePipes.Add(pipe);
+
+        lastSpawnedPipe = pipe;
+        previousHeightOffset = heightOffset;
+    }
+
+    private void ReleaseOffscreenPipes() {
+        float despawnPosition = DespawnX;
+
+        for (int i = activePipes.Count - 1; i >= 0; i--) {
+            PipeMovement pipe = activePipes[i];
+
+            if (pipe.PositionX > despawnPosition)
+                continue;
+
+            if (pipe == lastSpawnedPipe) {
+                lastSpawnedPipe = null;
+            }
+
+            activePipes.RemoveAt(i);
+
+            pipePool.Release(pipe);
         }
     }
 
@@ -112,35 +257,11 @@ public class PipeSpawner : MonoBehaviour {
         return Random.Range(minHeight, maxHeight);
     }
 
-    private void SpawnPipePair(
-     float heightOffset,
-     float spawnX) {
-        Vector3 spawnPosition = new Vector3(
-            spawnX,
-            transform.position.y + heightOffset,
-            transform.position.z
-        );
-
-        lastSpawnedPipe = Instantiate(
-            pipePrefab,
-            spawnPosition,
-            Quaternion.identity,
-            transform
-        );
-
-        lastSpawnedPipe.SetViewport(responsiveCamera);
-        lastSpawnedPipe.SetGapSize(currentGapSize);
-        lastSpawnedPipe.SetMoveSpeed(currentMoveSpeed);
-
-        previousHeightOffset = heightOffset;
-    }
-
     public void StartSpawning() {
         if (enabled)
             return;
 
-        if (pipePrefab == null ||
-            !pipePrefab.HasGapReferences ||
+        if (pipePool == null ||
             responsiveCamera == null ||
             !responsiveCamera.isActiveAndEnabled ||
             responsiveCamera.VisibleWidth <= 0f) {
@@ -164,11 +285,8 @@ public class PipeSpawner : MonoBehaviour {
     public void StopSpawning() {
         enabled = false;
 
-        foreach (Transform pipe in transform) {
-            if (pipe.TryGetComponent(
-                out PipeMovement movement)) {
-                movement.enabled = false;
-            }
+        foreach (PipeMovement pipe in activePipes) {
+            pipe.SetMoveSpeed(0f);
         }
     }
 
@@ -177,9 +295,9 @@ public class PipeSpawner : MonoBehaviour {
             return;
 
         int newLevel = Mathf.Clamp(
-            score / pointsPerLevel,
+            score / Mathf.Max(1, pointsPerLevel),
             0,
-            maxDifficultyLevel
+            Mathf.Max(1, maxDifficultyLevel)
         );
 
         if (newLevel <= DifficultyLevel)
@@ -196,7 +314,7 @@ public class PipeSpawner : MonoBehaviour {
         DifficultyLevel = level;
 
         float progress =
-            (float)level / maxDifficultyLevel;
+            (float)level / Mathf.Max(1, maxDifficultyLevel);
 
         currentMoveSpeed = Mathf.Lerp(
             initialMoveSpeed,
@@ -210,10 +328,13 @@ public class PipeSpawner : MonoBehaviour {
             progress
         );
 
-        currentPipeSpacing = Mathf.Lerp(
-            pipeSpacing,
-            minimumPipeSpacing,
-            progress
+        currentPipeSpacing = Mathf.Max(
+            2.2f,
+            Mathf.Lerp(
+                pipeSpacing,
+                minimumPipeSpacing,
+                progress
+            )
         );
 
         currentHeightDifference = Mathf.Lerp(
@@ -224,11 +345,8 @@ public class PipeSpawner : MonoBehaviour {
     }
 
     private void UpdateActivePipeSpeeds() {
-        foreach (Transform pipe in transform) {
-            if (pipe.TryGetComponent(
-                out PipeMovement movement)) {
-                movement.SetMoveSpeed(currentMoveSpeed);
-            }
+        foreach (PipeMovement pipe in activePipes) {
+            pipe.SetMoveSpeed(currentMoveSpeed);
         }
     }
 }

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -10,39 +9,42 @@ public class PipeMovement : MonoBehaviour {
     [SerializeField]
     private BoxCollider2D lowerPipe;
 
-    [Header("Movement Settings")]
-    [SerializeField, Min(0f)]
-    private float despawnPadding = 2.1f;
-
-    private ResponsiveCamera responsiveCamera;
+    [SerializeField]
+    private PipeScoreTrigger scoreTrigger;
 
     private Rigidbody2D pipeRigidbody;
 
     public float PositionX => pipeRigidbody.position.x;
 
-    public bool HasGapReferences =>
-        upperPipe != null && lowerPipe != null;
+    public bool HasRequiredReferences =>
+        upperPipe != null &&
+        lowerPipe != null &&
+        scoreTrigger != null;
 
     private void Awake() {
         pipeRigidbody = GetComponent<Rigidbody2D>();
     }
 
-    private void FixedUpdate() {
-        if (responsiveCamera == null)
-            return;
+    public void PrepareForSpawn(
+        Vector3 spawnPosition,
+        float gapSize,
+        float moveSpeed) {
+        transform.SetPositionAndRotation(
+            spawnPosition,
+            Quaternion.identity
+        );
 
-        float despawnPosition =
-            responsiveCamera.LeftEdge - despawnPadding;
+        SetGapSize(gapSize);
 
-        if (PositionX <= despawnPosition) {
-            Destroy(gameObject);
-        }
-    }
+        scoreTrigger.ResetScore();
 
-    private void OnDisable() {
-        if (pipeRigidbody != null) {
-            pipeRigidbody.linearVelocity = Vector2.zero;
-        }
+        gameObject.SetActive(true);
+
+        pipeRigidbody.position = (Vector2)spawnPosition;
+        pipeRigidbody.rotation = 0f;
+        pipeRigidbody.angularVelocity = 0f;
+
+        SetMoveSpeed(moveSpeed);
     }
 
     public void SetMoveSpeed(float moveSpeed) {
@@ -50,16 +52,14 @@ public class PipeMovement : MonoBehaviour {
             Vector2.left * moveSpeed;
     }
 
-    public void SetGapSize(float gapSize) {
-        if (!HasGapReferences) {
-            Debug.LogError(
-                "Pipe collider references are missing.",
-                this
-            );
+    public void Deactivate() {
+        pipeRigidbody.linearVelocity = Vector2.zero;
+        pipeRigidbody.angularVelocity = 0f;
 
-            return;
-        }
+        gameObject.SetActive(false);
+    }
 
+    private void SetGapSize(float gapSize) {
         float halfGap = gapSize * 0.5f;
 
         float upperY =
@@ -80,9 +80,5 @@ public class PipeMovement : MonoBehaviour {
         position.y = positionY;
 
         target.localPosition = position;
-    }
-
-    public void SetViewport(ResponsiveCamera viewport) {
-        responsiveCamera = viewport;
     }
 }

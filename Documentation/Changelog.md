@@ -104,6 +104,14 @@ All significant project changes will be recorded here.
 * Automatic initial UI selection.
 * Device Simulator compatibility.
 
+
+
+* Performance profiling baseline and documentation.
+* Obstacle object pooling.
+* Configurable pool prewarming and capacity.
+* Reusable obstacle state initialization.
+* Score trigger resetting for pooled obstacles.
+
 ### Changed
 
 * Configured consistent line endings for project files.
@@ -154,8 +162,15 @@ All significant project changes will be recorded here.
 * Updated parallax scrolling for wider displays.
 * Reorganized UI content into safe-area containers.
 
+
+
+* Replaced repeated obstacle creation and destruction with pooled obstacle reuse during normal gameplay.
+* Centralized obstacle despawning in PipeSpawner.
+* Updated difficulty handling to target active obstacles.
+
 ### Fixed
 
 * Incorrect ceiling collider position.
 * Missing pipe collision components.
+* Fixed pooled obstacle cleanup during scene unloading and Play Mode termination.
 

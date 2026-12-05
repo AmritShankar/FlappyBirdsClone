@@ -508,4 +508,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PipeMovement
   upperPipe: {fileID: 7873568010418459845}
   lowerPipe: {fileID: 6358601847739371853}
-  despawnX: -11
+  scoreTrigger: {fileID: 7497535606236181308}
